@@ -22,7 +22,7 @@
 </script>
 </head>
 <body>
-  <section id="landing-page" onmousemove="moveBackground(event)">
+  <section id="landing-page">
     <nav>
       <figure>
           <img id="personal-logo" src="butterfly copy.png" alt="Christi Hansen Moore logo">
@@ -44,9 +44,9 @@
     </nav>
     <header class="header">
       <div class="header__content">
-        <h1 class="title"><b class="bold__color">Howdy</b></h1>
-        <h1 class="title__secondary">I'm Christi</h1>
-        <p class="header__para"><b class="bold__color click" onclick="toggleModal()">About Me</b>, I didn't start in tech. I started in retail, running stores and training teams across NorCal, where I taught myself Excel and built a system that cut daily paperwork by 75% across 51 stations. Today, I'm a <b class="bold__color">Frontend Developer</b>, building interfaces instead of ringing them up.</p>
+        <h1 class="title"><span class="title__howdy">Howdy,</span> I'm Christi.</h1>
+        <p class="title__secondary">I paint with <span class="handwritten">code</span> now. <span class="title__butterfly">🦋</span></p>
+        <p class="header__para">By day, I build websites. By night, <span class="handwritten">I paint fantasy worlds on canvas.</span> Before tech, I spent 20 years in Safeway management. I taught myself Excel and built a system that took the paperwork off 51 fuel stations, so my teams could focus on people instead of numbers. I'm silly, but when it comes to your project I'm thorough, determined and always thinking ahead. I love making things <span class="handwritten">beautiful and useful.🖌️</span></p>
         <div class="social__list">
           <a href="https://www.linkedin.com/in/christina-hansen-moore-bba62b43a" target="_blank" class="social__link click" aria-label="LinkedIn">
             <i class="fa-brands fa-linkedin-in"></i>
@@ -60,49 +60,11 @@
         </div>
       </div>
       </header>
-      <button class="mail__btn click" onclick="toggleModal()">
-        <i class="fa-solid fa-at"></i>
-      </button>
+     <button class="butterfly" aria-label="Contact me" onclick="toggleModal()">
+  <span class="wing wing--left"></span>
+  <span class="wing wing--right"></span>
+</button>
       <div class="modal">
-        <div class="modal__half modal__about">
-          <h3 class="modal__title">Here's a bit more about me</h3>
-          <h4 class="modal__sub-title">Frontend Developer</h4>
-          <p class="modal__para">I'm Christi, a <b class="bold__color--modal">Frontend Developer</b> with a laser focus on how <b class="bold__color--modal">users experience</b> what I build. Twenty years running retail operations taught me to notice the small stuff that makes or breaks someone's experience — I bring that same obsessive <b class="bold__color--modal">attention to detail</b>  into every pixel and every line of code. <b class="bold__color--modal">I don't quit</b> until it's right, and "it's basically working" has never been good enough for me. If there's a bug, I'll find it. If there's a rough edge, I'll smooth it. That same <b class="bold__color--modal">relentless drive</b> now powers how I build.</p>
-          <div class="modal__langs">
-            <figure class="modal__lang">
-              <i class="fa-brands fa-html5"></i>
-              <span class="language__name">HTML</span>
-            </figure>
-            <figure class="modal__lang">
-              <i class="fa-brands fa-css3-alt"></i>
-              <span class="language__name">CSS</span>
-            </figure>
-            <figure class="modal__lang">
-              <i class="fa-brands fa-square-js"></i>
-              <span class="language__name">JavaScript</span>
-            </figure>
-            <figure class="modal__lang">
-              <i class="fa-brands fa-react"></i>
-              <span class="language__name">React</span>
-            </figure>
-            <figure class="modal__lang">
-              <i class="fa-solid fa-mobile-screen"></i>
-              <span class="language__name">Responsive Design</span>
-            </figure>
-            <figure class="modal__lang">
-              <i class="fa-solid fa-plug"></i>
-              <span class="language__name">APIs</span>
-            </figure>
-            <figure class="modal__lang">
-              <i class="fa-brands fa-git-alt"></i>
-              <span class="language__name">Git</span>
-            </figure>
-            <figure class="modal__lang">
-              <i class="fa-brands fa-github"></i>
-              <span class="language__name">GitHub</span>
-            </figure>
-          </div>
-        </div>
         <div class="modal__half modal__contact">
           <i class="fas fa-times modal__exit click" onclick="toggleModal()"></i>
           <h3 class="modal__title--contact">Let's have a chat!</h3>
@@ -132,11 +94,34 @@
           </h1>
         </div>
       </div>
-      <img src="face-kiss-wink-heart-solid-full.svg" class="shape shape--0 shape__solid--fa">
-      <img src="heart-solid-full.svg" class="shape shape--1 shape__solid--fa">
-      <img src="thumbs-up-solid-full.svg" class="shape shape--2 shape__solid--fa">
-      <img src="clover-solid-full(1).svg" class="shape shape--3 shape__solid--fa">
   </section>
+  <section id="about">
+  <div class="container">
+    <div class="row">
+      <h2 class="section__title">A little more <span class="bold__color">about me</span></h2>
+      <div class="about__content">
+        <p class="about__para">I'm the kind of person who asks "why?" about everything, then "what if?" right after. That curiosity took me from the back office of a Safeway to teaching myself Excel, then JavaScript, then React. I learn fast, and I don't stop until it works <b>and</b> looks good.</p>
+        <p class="about__para">Twenty years in retail taught me who really matters: the people on the front line. I build with them in mind. Clear, color coded buttons, no confusing steps, and a little thinking ahead so problems get solved before anyone trips over them.</p>
+        <p class="about__para">Off the clock, you'll find me with acrylic paint all over my hands, dreaming up fantasy worlds. That artist's eye comes with me to every project. I want everything I build to be <span class="handwritten">organized, useful and beautiful,</span> <span class="magic"><span class="magic__text handwritten">with a hint of magic</span><span class="magic__brush" aria-hidden="true">🖌️</span><span class="magic__sparkle" aria-hidden="true">✨</span></span></p>
+      </div>
+      <h3 class="about__skills-title">My toolbox 🧰</h3>
+      <ul class="about__skills">
+        <li class="about__skill"><i class="fa-brands fa-html5"></i>HTML</li>
+        <li class="about__skill"><i class="fa-brands fa-css3-alt"></i>CSS</li>
+        <li class="about__skill"><i class="fa-brands fa-square-js"></i>JavaScript</li>
+        <li class="about__skill"><i class="fa-brands fa-react"></i>React</li>
+        <li class="about__skill"><i class="fa-solid fa-n"></i>Next.js</li>
+        <li class="about__skill"><i class="fa-solid fa-t"></i>TypeScript</li>
+        <li class="about__skill"><i class="fa-solid fa-wind"></i>Tailwind</li>
+        <li class="about__skill"><i class="fa-solid fa-fire"></i>Firebase</li>
+        <li class="about__skill"><i class="fa-solid fa-plug"></i>APIs</li>
+        <li class="about__skill"><i class="fa-solid fa-mobile-screen"></i>Responsive Design</li>
+        <li class="about__skill"><i class="fa-brands fa-git-alt"></i>Git</li>
+        <li class="about__skill"><i class="fa-brands fa-github"></i>GitHub</li>
+      </ul>
+    </div>
+  </div>
+</section>
   <section id="projects">
     <div class="container">
       <div class="row">

@@ -122,15 +122,31 @@ section {
 }
 
 .title {
-  font-size: 120px;
-  margin-bottom: 12px;
-  text-align: left;
-  line-height: 1;
+  font-size: clamp(56px, 8vw, 96px);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.title__howdy {
+  display: block;
+  color: var(--pink);
+  text-shadow: 4px 4px 0 var(--sage-light);
+}
+
+.title__secondary {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 
 .bold__color {
   color: var(--pink);
   text-shadow: 2px 2px 2px var(--sage);
+}
+
+.handwritten {
+  font-family: 'Playwrite DE SAS', cursive;
+  color: var(--pink);
 }
 
 .link__hover-effect {
@@ -159,14 +175,6 @@ nav,
   opacity: 1;
   visibility: visible;
   transition: all 600ms 800ms;
-}
-
-.modal--open nav,
-.modal--open .scroll,
-.modal--open .header {
-  opacity: 0;
-  visibility: hidden;
-  transition: all 400ms;
 }
 
 .dark-theme .title,
@@ -220,9 +228,9 @@ LANDING PAGE
 }
 
 .header__para {
-  font-size: 24px;
-  line-height: 2;
-  max-width: 450px;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 600px;
 }
 
 .social__list {
@@ -244,19 +252,96 @@ LANDING PAGE
   border-radius: 50px;
 }
 
-.mail__btn {
-  width: 70px;
-  height: 70px;
-  font-size: 32px;
-  border-radius: 50%;
-  border: none;
-  background-color: var(--sage);
-  color: var(--pink);
+.title__butterfly {
+  display: inline-block;
+  transition: opacity 0.4s;
+}
+
+.title__butterfly--gone {
+  opacity: 0;
+}
+
+.butterfly {
+  --flap: 70deg;
+  --speed: 0.18s;
   position: fixed;
-  bottom: 32px;
-  right: 40px;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 67px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  perspective: 400px;
+  opacity: 0;
+  pointer-events: none;
   z-index: 100;
-  box-shadow: 0 12px 30px 0 var(--shadow);
+}
+
+.butterfly.landed {
+  top: auto;
+  left: auto;
+  right: 40px;
+  bottom: 32px;
+  pointer-events: auto;
+  --flap: 20deg;
+  --speed: 1.6s;
+}
+
+.butterfly.landed.flutter {
+  --flap: 45deg;
+  --speed: 0.4s;
+}
+
+.wing {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-image: url("assets/butterfly-wings.webp");
+  background-size: 200% 100%;
+  animation: var(--speed) ease-in-out infinite alternate;
+}
+
+.wing--left {
+  left: 0;
+  background-position: left center;
+  transform-origin: right center;
+  animation-name: flap-left;
+}
+
+.wing--right {
+  right: 0;
+  background-position: right center;
+  transform-origin: left center;
+  animation-name: flap-right;
+}
+
+@keyframes flap-left {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(var(--flap)); }
+}
+
+@keyframes flap-right {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(calc(var(--flap) * -1)); }
+}
+
+.butterfly.landed::after {
+  content: "say hi!";
+  position: absolute;
+  right: 100%;
+  top: 30%;
+  font-family: 'Playwrite DE SAS', cursive;
+  color: var(--pink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.butterfly.landed:hover::after {
+  opacity: 1;
 }
 
 .scroll {
@@ -347,114 +432,43 @@ nav {
 MODAL
 
 */
+
 .modal {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
-  max-width: 1100px;
-  height: 700px;
+  position: fixed;
+  right: 40px;
+  bottom: 120px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
   border-radius: 20px;
-  overflow: hidden;
-  display: flex;
+  z-index: 99;
   visibility: hidden;
-  z-index: -1;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: bottom right;
   transition:
-    visibility 1s,
-    z-index 1s,
-    box-shadow 0.5s ease;
+    transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 300ms ease,
+    visibility 450ms;
 }
 
 .modal--open .modal {
-  z-index: 60;
-  box-shadow: 0 20px 80px 0 var(--sage);
   visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 20px 60px 0 var(--shadow);
 }
 
 .modal__half {
-  width: 50%;
-  padding: 40px 72px;
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  position: relative;
-  line-height: 48px;
-  transition: all 300ms ease-in;
-}
-
-.modal--open .modal__about,
-.modal--open .modal__contact {
-  transform: translateX(0%);
-}
-
-.modal__about {
-  background-color: var(--pink-light);
-  color: black;
-  transform: translateX(-110%);
+  padding: 40px 32px;
 }
 
 .modal__contact {
   background-color: var(--sage-light);
-  transform: translateX(110%);
-}
-
-.modal__langs {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.modal__lang {
-  width: 25%;
-  padding: 16px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: all 300ms ease;
-}
-
-.language__name {
-  color: var(--pink-dark);
-  position: absolute;
-  bottom: -10px;
-  transform: scale(0);
-  transition: all 300ms ease;
-}
-
-.modal__lang--img {
-  width: 24px;
-  height: 24px;
-}
-
-.modal__lang:hover .language__name {
-  transform: scale(1);
-}
-
-.modal__lang:hover {
-  filter: brightness(80%);
-  transform: scale(0.9);
-}
-
-.modal__title {
-  font-size: 26px;
-}
-
-.modal__sub-title {
-  margin: 12px;
-  font-size: 14px;
-}
-
-.modal__para {
-  margin-bottom: 12px;
-  line-height: 28px;
-}
-
-.bold__color--modal {
-  font-size: 18px;
-  color: var(--pink-dark);
-  text-shadow: 1px 1px 1px var(--sage-mid);
 }
 
 .form__item {
@@ -535,11 +549,119 @@ MODAL
 
 .modal__exit {
   position: absolute;
-  top: 30px;
-  right: 40px;
+  top: 16px;
+  right: 20px;
   color: black;
-  font-size: 36px;
+  font-size: 28px;
   z-index: 100;
+}
+
+/*
+
+ABOUT
+
+*/
+
+.about__content {
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.about__para {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.about__skills-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.about__skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about__skill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: var(--sage-light);
+  color: var(--dark);
+  font-weight: 700;
+  transition: transform 300ms ease, background-color 300ms ease;
+}
+
+.about__skill i {
+  color: var(--pink-dark);
+  font-size: 20px;
+}
+
+.about__skill:hover {
+  transform: translateY(-4px) rotate(-2deg);
+  background-color: var(--pink-light);
+}
+
+.magic {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.magic__text {
+  clip-path: inset(-10px 100% -10px 0);
+}
+
+.magic__brush {
+  position: absolute;
+  left: 0;
+  top: -0.7em;
+  font-size: 1.3em;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.magic__sparkle {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.magic--go .magic__text { animation: paint 3s 1.5s ease-in-out forwards; }
+.magic--go .magic__brush { animation: brush 3s 1.5s ease-in-out forwards; }
+.magic--go .magic__sparkle { animation: sparkle 0.6s 4.5s ease-out forwards; }
+
+@keyframes paint {
+  to { clip-path: inset(-10px 0 -10px 0); }
+}
+
+@keyframes brush {
+  0%   { left: 0; opacity: 1; transform: rotate(0); }
+  20%  { transform: rotate(-12deg) translateY(4px); }
+  40%  { transform: rotate(6deg); }
+  60%  { transform: rotate(-12deg) translateY(4px); }
+  80%  { transform: rotate(6deg); }
+  90%  { left: calc(100% - 1.2em); opacity: 1; }
+  100% { left: calc(100% - 1.2em); opacity: 0; }
+}
+
+@keyframes sparkle {
+  0%   { opacity: 0; transform: scale(0) rotate(0); }
+  60%  { opacity: 1; transform: scale(1.5) rotate(20deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic__text { clip-path: none; }
+  .magic__sparkle { opacity: 1; transform: none; }
 }
 
 /*
@@ -676,61 +798,6 @@ footer {
 
 /*
 
-SHAPES
-
-shapes on the first row
-height = 15vh
-
-shapes on the second row
-height = 50vh
-
-shapes on the third row
-height = 80vh
-
-shapes on the first row
-height = 5vw
-
-shapes on the second row
-height = 50vw
-
-shapes on the third row
-height = 80vw
-
-*/
-
-.shape {
-  position: fixed;
-  z-index: 0;
-}
-
-.shape__solid--fa {
-  height: 24px;
-  width: 24px;
-}
-
-/* 4 shapes, all on the right side (name and text are on the left) */
-.shape--0 {
-  top: 15vh;
-  left: 85vw;
-}
-
-.shape--1 {
-  top: 38vh;
-  left: 91vw;
-}
-
-.shape--2 {
-  top: 62vh;
-  left: 85vw;
-}
-
-.shape--3 {
-  top: 85vh;
-  left: 91vw;
-}
-
-/*
-
 Small phones, 
 tablets, 
 large smart phones
@@ -751,33 +818,25 @@ large smart phones
   }
 
   /* Smaller @ button on tablets */
-  .mail__btn {
-    width: 56px;
-    height: 56px;
-    font-size: 26px;
-    bottom: 24px;
-    right: 24px;
+  .butterfly { 
+    width: 72px; 
+    height: 54px; 
   }
-  .modal {
-    top: 0;
-    left: 0;
-    transform: none;
-    height: auto;
-    width: 100%;
-    flex-direction: column-reverse;
-    border-radius: 0;
-  }
-  .modal__half {
-    width: 100%;
+
+  .butterfly.landed {
+     right: 24px; 
+     bottom: 24px; 
   }
 
   /* Tablets & phones: project cards show just the title + links */
   .project {
     padding: 24px 16px;
   }
+
   .project__description--para {
     display: none;
   }
+
   .project__description {
     left: 0;
     padding: 0 16px;
@@ -785,6 +844,7 @@ large smart phones
     max-width: none;
     text-align: center;
   }
+
   .project__description--title {
     font-size: 28px;
     margin-bottom: 12px;
@@ -795,6 +855,7 @@ large smart phones
     opacity: 1;
     transform: translateY(-50%);
   }
+
   .project__wrapper.in-view .project__img {
     transform: scale(1.07);
     filter: blur(5px);
@@ -804,6 +865,11 @@ large smart phones
   .shape {
     display: none;
   }
+
+  .modal {
+    right: 16px;
+    bottom: 90px;
+  }
 }
 
 /* Small phones */
@@ -812,26 +878,32 @@ large smart phones
   .title {
     font-size: 52px;
   }
+
   .header__para {
     font-size: 18px;
   }
 
   /* Even smaller @ button on phones */
-  .mail__btn {
-    width: 48px;
-    height: 48px;
-    font-size: 22px;
-    bottom: 16px;
+  .butterfly {
+    width: 60px;
+    height: 45px;
+  }
+
+  .butterfly.landed { 
     right: 16px;
+    bottom: 16px;
   }
 
   .nav__link:first-child {
     display: none;
   }
-  .modal__half {
-    padding: 40px;
-  }
+
   nav {
     padding: 0 16px;
   }
+
+  .modal {
+    bottom: 72px;
+  }
+
 }

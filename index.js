@@ -4,19 +4,6 @@
 
 let isModalOpen = false;
 let contrastToggle = false;
-const scaleFactor = 1/20;
-
-function moveBackground(event) {
-  const shapes = document.querySelectorAll(".shape");
-  const x = event.clientX * scaleFactor;
-  const y = event.clientY * scaleFactor;
-
-  for (let i = 0; i < shapes.length; ++i) {
-    const isOdd = i % 2 !== 0;
-    const boolInt = isOdd ? -1 : 1;
-    shapes[i].style.transform = `translate(${x * boolInt}px, ${y * boolInt}px)`
-  }
-}
 
 function toggleContrast() {
   contrastToggle = !contrastToggle;
@@ -69,3 +56,79 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 
 projectCards.forEach((card) => observer.observe(card));
+
+const butterfly = document.querySelector(".butterfly");
+const startSpot = document.querySelector(".title__butterfly");
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function land() {
+  butterfly.style.transform = "";
+  butterfly.style.opacity = 1;
+  butterfly.classList.add("landed");
+}
+
+function flyToCorner() {
+  const start = startSpot.getBoundingClientRect();
+  const w = butterfly.offsetWidth;
+  const h = butterfly.offsetHeight;
+
+  const from = { x: start.left + start.width / 2 - w / 2, y: start.top + start.height / 2 - h / 2 };
+    const gap = window.innerWidth <= 480 ? 16 : window.innerWidth <= 768 ? 24 : 40;
+  const to = { x: window.innerWidth - gap - w, y: window.innerHeight - gap - h };
+  const swoop = { x: from.x + 200, y: from.y - 250 };
+
+  const duration = 2500;
+  let startTime = null;
+
+  startSpot.classList.add("title__butterfly--gone");
+  butterfly.style.opacity = 1;
+
+  function step(now) {
+    if (!startTime) startTime = now;
+    const t = Math.min((now - startTime) / duration, 1);
+    const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const u = 1 - e;
+
+    const x = u * u * from.x + 2 * u * e * swoop.x + e * e * to.x;
+    const y = u * u * from.y + 2 * u * e * swoop.y + e * e * to.y;
+
+    const bob = Math.sin(t * 20) * 20 * (1 - t);
+    const tilt = Math.sin(t * 8) * 20 * (1 - t);
+    const size = 0.4 + 0.6 * e;
+
+    butterfly.style.transform =
+      `translate(${x}px, ${y + bob}px) rotate(${tilt}deg) scale(${size})`;
+
+    if (t < 1) requestAnimationFrame(step);
+    else land();
+  }
+
+  requestAnimationFrame(step);
+}
+
+const wings = new Image();
+wings.src = "assets/butterfly-wings.webp";
+wings.decode().catch(() => {}).then(() => {
+  if (calm) land();
+  else setTimeout(flyToCorner, 200);
+});
+
+let flutterTimer;
+function flutter() {
+  if (!butterfly.classList.contains("landed")) return;
+  butterfly.classList.add("flutter");
+  clearTimeout(flutterTimer);
+  flutterTimer = setTimeout(() => butterfly.classList.remove("flutter"), 800);
+}
+
+document.addEventListener("mousemove", flutter);
+window.addEventListener("scroll", flutter, { passive: true });
+
+const magic = document.querySelector(".magic");
+const magicObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    magic.classList.add("magic--go");
+    magicObserver.disconnect();
+  }
+}, { threshold: 1, rootMargin: "0px 0px -35% 0px" });
+magicObserver.observe(magic);
