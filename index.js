@@ -8,38 +8,39 @@ let contrastToggle = false;
 function toggleContrast() {
   contrastToggle = !contrastToggle;
   if (contrastToggle) {
-  document.body.classList += " dark-theme"
-}
-else {
-  document.body.classList.remove("dark-theme")
-}
+    document.body.classList += " dark-theme";
+  } else {
+    document.body.classList.remove("dark-theme");
+  }
 }
 
 function contact(event) {
   event.preventDefault();
-  const loading = document.querySelector('.modal__overlay--loading');
-  const success = document.querySelector('.modal__overlay--success');
+  const loading = document.querySelector(".modal__overlay--loading");
+  const success = document.querySelector(".modal__overlay--success");
   loading.classList += " modal__overlay--visible";
   emailjs
-  .sendForm(
-    "service_beautiful",
-    "template_h4ftgzz",
-    event.target,
-    'BTkhjk-8XBvZ_yBUr'
-  ).then(() => {
-    loading.classList.remove("modal__overlay--visible");
-    success.classList += " modal__overlay--visible";
-  }).catch(() => {
-    alert(
-      "The email service is temporarily unavailable. Please contact me directly on code26beautifulyou@gmail.com"
-    );
-  })
+    .sendForm(
+      "service_beautiful",
+      "template_h4ftgzz",
+      event.target,
+      "BTkhjk-8XBvZ_yBUr",
+    )
+    .then(() => {
+      loading.classList.remove("modal__overlay--visible");
+      success.classList += " modal__overlay--visible";
+    })
+    .catch(() => {
+      alert(
+        "The email service is temporarily unavailable. Please contact me directly on code26beautifulyou@gmail.com",
+      );
+    });
 }
 
-function toggleModal(){
+function toggleModal() {
   if (isModalOpen) {
     isModalOpen = false;
-    return document.body.classList.remove("modal--open")
+    return document.body.classList.remove("modal--open");
   }
   isModalOpen = true;
   document.body.classList += " modal--open";
@@ -49,11 +50,14 @@ function toggleModal(){
 // (only shows on phones/tablets: the CSS for .in-view is inside the 768px media query)
 const projectCards = document.querySelectorAll(".project__wrapper");
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    entry.target.classList.toggle("in-view", entry.isIntersecting);
-  });
-}, { threshold: 0.6 });
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("in-view", entry.isIntersecting);
+    });
+  },
+  { threshold: 0.6 },
+);
 
 projectCards.forEach((card) => observer.observe(card));
 
@@ -72,9 +76,16 @@ function flyToCorner() {
   const w = butterfly.offsetWidth;
   const h = butterfly.offsetHeight;
 
-  const from = { x: start.left + start.width / 2 - w / 2, y: start.top + start.height / 2 - h / 2 };
-    const gap = window.innerWidth <= 480 ? 16 : window.innerWidth <= 768 ? 24 : 40;
-  const to = { x: window.innerWidth - gap - w, y: window.innerHeight - gap - h };
+  const from = {
+    x: start.left + start.width / 2 - w / 2,
+    y: start.top + start.height / 2 - h / 2,
+  };
+  const gap =
+    window.innerWidth <= 480 ? 16 : window.innerWidth <= 768 ? 24 : 40;
+  const to = {
+    x: window.innerWidth - gap - w,
+    y: window.innerHeight - gap - h,
+  };
   const swoop = { x: from.x + 200, y: from.y - 250 };
 
   const duration = 2500;
@@ -96,8 +107,7 @@ function flyToCorner() {
     const tilt = Math.sin(t * 8) * 20 * (1 - t);
     const size = 0.4 + 0.6 * e;
 
-    butterfly.style.transform =
-      `translate(${x}px, ${y + bob}px) rotate(${tilt}deg) scale(${size})`;
+    butterfly.style.transform = `translate(${x}px, ${y + bob}px) rotate(${tilt}deg) scale(${size})`;
 
     if (t < 1) requestAnimationFrame(step);
     else land();
@@ -108,10 +118,13 @@ function flyToCorner() {
 
 const wings = new Image();
 wings.src = "assets/butterfly-wings.webp";
-wings.decode().catch(() => {}).then(() => {
-  if (calm) land();
-  else setTimeout(flyToCorner, 200);
-});
+wings
+  .decode()
+  .catch(() => {})
+  .then(() => {
+    if (calm) land();
+    else setTimeout(flyToCorner, 200);
+  });
 
 let flutterTimer;
 function flutter() {
@@ -125,10 +138,50 @@ document.addEventListener("mousemove", flutter);
 window.addEventListener("scroll", flutter, { passive: true });
 
 const magic = document.querySelector(".magic");
-const magicObserver = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) {
-    magic.classList.add("magic--go");
-    magicObserver.disconnect();
-  }
-}, { threshold: 1, rootMargin: "0px 0px -35% 0px" });
+const magicObserver = new IntersectionObserver(
+  (entries) => {
+    if (entries[0].isIntersecting) {
+      magic.classList.add("magic--go");
+      magicObserver.disconnect();
+    }
+  },
+  { threshold: 1, rootMargin: "0px 0px -35% 0px" },
+);
 magicObserver.observe(magic);
+
+const filterButtons = document.querySelectorAll(".filter__btn");
+const projects = document.querySelectorAll(".project");
+
+function filterProjects(filter) {
+  let visibleCount = 0;
+
+  projects.forEach((project) => {
+    const categories = project.dataset.category.split(" ");
+    const show = filter === "all" || categories.includes(filter);
+
+    project.classList.toggle("project--hidden", !show);
+    project.style.animationDelay = `${visibleCount * 250}ms`;
+    project.classList.remove("project--show");
+
+    if (show) {
+      void project.offsetWidth;
+      project.classList.add("project--show");
+      project.classList.toggle("project--reverse", visibleCount % 2 === 1);
+      visibleCount++;
+    }
+  });
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach((btn) => {
+      btn.classList.remove("filter__btn--active");
+      btn.setAttribute("aria-pressed", "false");
+    });
+    button.classList.add("filter__btn--active");
+    button.setAttribute("aria-pressed", "true");
+    filterProjects(button.dataset.filter);
+  });
+});
+
+filterProjects("all");

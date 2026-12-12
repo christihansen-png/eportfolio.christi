@@ -679,6 +679,7 @@ PROJECTS
   margin-bottom: 60px;
 }
 
+
 /* PROJECT CARDS (laptop + phone) */
 .project__list {
   display: flex;
@@ -693,7 +694,7 @@ PROJECTS
   gap: 56px;
 }
 
-.project:nth-child(even) {
+.project--reverse {
   flex-direction: row-reverse;
 }
 
@@ -852,7 +853,7 @@ PROJECTS
 
 @media (max-width: 768px) {
   .project,
-  .project:nth-child(even) {
+  .project--reverse {
     flex-direction: column;
     gap: 28px;
   }
@@ -864,6 +865,47 @@ PROJECTS
   .project__list {
     gap: 80px;
   }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 64px;
+}
+
+.filter__btn {
+  padding: 10px 22px;
+  border: 2px solid var(--sage);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--sage);
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 300ms ease;
+}
+
+.filter__btn:hover {
+  transform: translateY(-2px);
+}
+
+.filter__btn--active {
+  background-color: var(--sage);
+  color: white;
+}
+
+.project--hidden {
+  display: none;
+}
+
+.project--show {
+  animation: fade-up 2000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 
