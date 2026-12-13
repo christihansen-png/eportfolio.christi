@@ -185,3 +185,53 @@ filterButtons.forEach((button) => {
 });
 
 filterProjects("all");
+
+const slider = document.querySelector(".testimonial__slider");
+
+if (slider) {
+  const cards = slider.querySelectorAll(".testimonial__card");
+  const dotsBox = slider.querySelector(".testimonial__dots");
+  let current = 0;
+  let timer;
+
+  if (cards.length < 2) slider.classList.add("testimonial__slider--single");
+
+  cards.forEach((card, i) => {
+    const dot = document.createElement("button");
+    dot.className = "testimonial__dot";
+    dot.setAttribute("aria-label", `Show testimonial ${i + 1}`);
+    dot.addEventListener("click", () => {
+      showCard(i);
+      restart();
+    });
+    dotsBox.appendChild(dot);
+  });
+
+  const dots = dotsBox.querySelectorAll(".testimonial__dot");
+
+  function showCard(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, n) => card.classList.toggle("testimonial__card--active", n === current));
+    dots.forEach((dot, n) => dot.classList.toggle("testimonial__dot--active", n === current));
+  }
+
+  function restart() {
+    clearInterval(timer);
+    if (cards.length > 1 && !calm) {
+      timer = setInterval(() => showCard(current + 1), 7000);
+    }
+  }
+
+  slider.querySelectorAll(".testimonial__arrow").forEach((arrow) => {
+    arrow.addEventListener("click", () => {
+      showCard(current + Number(arrow.dataset.dir));
+      restart();
+    });
+  });
+
+  slider.addEventListener("mouseenter", () => clearInterval(timer));
+  slider.addEventListener("mouseleave", restart);
+
+  showCard(0);
+  restart();
+}
