@@ -971,6 +971,12 @@ TESTIMONIALS
   min-width: 0;
 }
 
+#testimonial {
+  /* the hidden card waits 40px to the right. clip stops it from making the page
+     wider on phones (that was pushing the butterfly off screen!) */
+  overflow-x: clip;
+}
+
 .testimonial__track {
   display: grid;
   padding: 36px 12px 12px 0;
@@ -1262,7 +1268,8 @@ large smart phones
 
   .butterfly.landed { 
     right: 16px;
-    bottom: 16px;
+    /* higher up on phones, plus extra room for the iPhone home bar */
+    bottom: calc(36px + env(safe-area-inset-bottom));
   }
 
   .nav__link:first-child {
@@ -1274,7 +1281,7 @@ large smart phones
   }
 
   .modal {
-    bottom: 90px;
+    bottom: calc(110px + env(safe-area-inset-bottom));
     --tail-right: 30px;
   }
 
@@ -1587,27 +1594,35 @@ FUN FACTS (sticky notes in the About section)
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 28px;
-  max-width: 1000px;
+  align-items: flex-start;          /* each note is only as tall as its words */
+  gap: 20px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
 .fun__fact {
   position: relative;
-  width: 220px;
-  padding: 30px 20px 22px;
+  width: 188px;
+  padding: 26px 16px 18px;
   border-radius: 4px 4px 18px 4px;  /* one curled corner, like a real sticky note */
   box-shadow: 4px 6px 14px var(--shadow);
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--text);
   transform: rotate(-2deg);
   transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 400ms ease;
 }
 
-/* every other note tilts the other way */
-.fun__fact:nth-child(even) {
-  transform: rotate(2.5deg);
+/* fridge style: every note gets its own tilt and height, like they were stuck up in a hurry */
+.fun__fact:nth-child(1) { transform: rotate(-4deg);  margin-top: 70px; }
+.fun__fact:nth-child(2) { transform: rotate(3deg);   margin-top: 0; }
+.fun__fact:nth-child(3) { transform: rotate(-1.5deg); margin-top: 40px; }
+.fun__fact:nth-child(4) { transform: rotate(5deg);   margin-top: 8px; }
+.fun__fact:nth-child(5) { transform: rotate(-3deg);  margin-top: 80px; }
+
+/* on phones the notes stack, so just keep the tilts and drop the height jumps */
+@media (max-width: 480px) {
+  .fun__fact:nth-child(n) { margin-top: 0; }
 }
 
 /* a little piece of tape on top */
@@ -1633,12 +1648,6 @@ FUN FACTS (sticky notes in the About section)
   background-color: transparent;
 }
 
-.fun__emoji {
-  display: block;
-  font-size: 32px;
-  margin-bottom: 8px;
-}
-
 .fun__fact--pink   { background-color: var(--pink-light); }
 .fun__fact--sage   { background-color: var(--sage-light); }
 .fun__fact--lilac  { background-color: var(--lilac); }
@@ -1649,4 +1658,94 @@ FUN FACTS (sticky notes in the About section)
     width: 100%;
     max-width: 320px;
   }
+}
+
+
+/*
+
+THE FRIDGE: my paintings next to the fun facts (big screens only)
+
+*/
+
+.fridge__art {
+  display: none;                    /* hidden on small screens */
+}
+
+@media (min-width: 1200px) {
+  .fridge {
+    display: grid;
+    grid-template-columns: 620px 1fr;
+    gap: 40px;
+    align-items: start;
+    /* a little wider than the rest of the page so everything fits */
+    width: min(1340px, calc(100vw - 48px));
+    position: relative;
+    left: 50%;
+    translate: -50%;
+  }
+
+  .fridge__art {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 10px;
+  }
+}
+
+.polaroid {
+  position: relative;
+  width: 178px;
+  padding: 10px 10px 12px;
+  background-color: #fff;           /* polaroids stay white, even in dark mode */
+  box-shadow: 4px 6px 14px var(--shadow);
+  transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 400ms ease;
+}
+
+.polaroid--wide {
+  width: 250px;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: transparent;
+}
+
+.polaroid figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: #6b5d5d;
+  background-color: transparent;
+}
+
+/* same tape as the sticky notes */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  transform: translateX(-50%) rotate(4deg);
+  background-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 3px var(--shadow);
+  z-index: 1;
+}
+
+/* stuck up in a hurry, just like the notes */
+.polaroid:nth-child(1) { transform: rotate(3deg);    margin-top: 30px; }
+.polaroid:nth-child(2) { transform: rotate(-2deg);   margin-top: 0; }
+.polaroid:nth-child(3) { transform: rotate(4deg);    margin-top: 44px; }
+.polaroid:nth-child(4) { transform: rotate(-4deg);   margin-top: 6px; }
+.polaroid:nth-child(5) { transform: rotate(2.5deg);  margin-top: 26px; }
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 8px 14px 24px var(--shadow);
+  z-index: 2;
 }

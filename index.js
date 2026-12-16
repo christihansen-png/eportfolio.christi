@@ -81,9 +81,10 @@ function flyToCorner() {
   };
   const gap =
     window.innerWidth <= 480 ? 16 : window.innerWidth <= 768 ? 24 : 40;
+  const gapBottom = window.innerWidth <= 480 ? 36 : gap; // phones land a little higher
   const to = {
     x: window.innerWidth - gap - w,
-    y: window.innerHeight - gap - h,
+    y: window.innerHeight - gapBottom - h,
   };
   const swoop = { x: from.x + 200, y: from.y - 250 };
 
@@ -217,7 +218,7 @@ if (slider) {
   function restart() {
     clearInterval(timer);
     if (cards.length > 1 && !calm) {
-      timer = setInterval(() => showCard(current + 1), 7000);
+      timer = setInterval(() => showCard(current + 1), 60000); // 1 minute, so people can finish reading
     }
   }
 
