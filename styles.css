@@ -1596,7 +1596,7 @@ FUN FACTS (sticky notes in the About section)
   justify-content: center;
   align-items: flex-start;          /* each note is only as tall as its words */
   gap: 20px;
-  max-width: 1040px;
+  max-width: 640px;                 /* room for 3 notes, so they always go 3 + 2 */
   margin: 0 auto;
 }
 
@@ -1671,17 +1671,32 @@ THE FRIDGE: my paintings next to the fun facts (big screens only)
   display: none;                    /* hidden on small screens */
 }
 
-@media (min-width: 1200px) {
+/* paintings show up next to the notes as soon as both fit side by side */
+@media (min-width: 1060px) {
   .fridge {
+    /* sizes grow and shrink with the screen, but never too small or too big */
+    --note-w: clamp(150px, 13.5vw, 188px);
+    --pol-w: clamp(130px, 12.5vw, 178px);
+    --wide-w: clamp(180px, 17.5vw, 250px);
     display: grid;
-    grid-template-columns: 620px 1fr;
-    gap: 40px;
+    grid-template-columns:
+      calc(3 * var(--note-w) + 44px)                 /* 3 notes across */
+      calc(2 * var(--pol-w) + var(--wide-w) + 40px);  /* 3 photos across */
+    justify-content: center;
+    gap: 3vw;
     align-items: start;
-    /* a little wider than the rest of the page so everything fits */
-    width: min(1340px, calc(100vw - 48px));
+    width: calc(100vw - 32px);
     position: relative;
     left: 50%;
     translate: -50%;
+  }
+
+  .fridge .fun__facts {
+    max-width: none;
+  }
+
+  .fridge .fun__fact {
+    width: var(--note-w);
   }
 
   .fridge__art {
@@ -1691,6 +1706,14 @@ THE FRIDGE: my paintings next to the fun facts (big screens only)
     align-items: flex-start;
     gap: 18px;
     padding-top: 10px;
+  }
+
+  .fridge .polaroid {
+    width: var(--pol-w);
+  }
+
+  .fridge .polaroid--wide {
+    width: var(--wide-w);
   }
 }
 
