@@ -22,6 +22,22 @@
   /* Shadows */
   --shadow: rgba(0, 0, 0, 0.2);      /* mail button shadow */
   --shadow-dark: rgba(0, 0, 0, 0.45);/* project card shadow */
+
+  /* Theme: these are the ONLY colors that flip in dark mode */
+  --bg: var(--cream);                /* page + section background */
+  --text: var(--dark);               /* main text color */
+  --card: white;                     /* testimonial cards, contact buttons */
+}
+
+/* DARK MODE: same names, new values. Everything using them flips automatically 🌙 */
+.dark-theme {
+  --bg: #1e201c;                     /* deep forest night */
+  --text: #f3efe6;                   /* soft cream text */
+  --card: #2b2e29;
+  --mist: #262923;                   /* footer */
+  --sage-light: #3e5c3e;             /* forms, pills, contact card */
+  --pink-light: #5a3a41;
+  --shadow: rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -33,6 +49,9 @@
 
 body {
   overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 400ms ease, color 400ms ease;
 }
 
 html {
@@ -59,7 +78,7 @@ button {
 input,
 textarea {
   width: 100%;
-  background-color: var(--cream);
+  background-color: var(--bg);
   color: var(--pink);
   outline: none;
   border: 3px solid var(--pink);
@@ -92,7 +111,7 @@ label {
 }
 
 section {
-  background-color: var(--cream);
+  background-color: transparent;    /* lets the paint splotches show through */
   transition: all 300ms ease;
 }
 
@@ -175,36 +194,6 @@ nav,
   opacity: 1;
   visibility: visible;
   transition: all 600ms 800ms;
-}
-
-.dark-theme .title,
-.dark-theme .section__title,
-.dark-theme .section__subtitle,
-.dark-theme .nav__link--anchor,
-.dark-theme .fa-circle-half-stroke,
-.dark-theme .header__para,
-.dark-theme .footer,
-.dark-theme .title__secondary,
-.dark-theme .about__para,
-.dark-theme .about__skills-title,
-.dark-theme .project__title {
-  color: white;
-}
-
-.dark-theme section {
-  background-color: var(--dark);
-}
-
-.dark-theme footer {
-  background-color: var(--dark);
-}
-
-.dark-theme .scroll__icon {
-  border-color: white;
-}
-
-.dark-theme .scroll__icon:after {
-  background-color: white;
 }
 
 /*
@@ -357,7 +346,7 @@ LANDING PAGE
 .scroll__icon {
   width: 20px;
   height: 30px;
-  border: 2px solid var(--dark);
+  border: 2px solid var(--text);
   border-radius: 24px;
   display: flex;
   align-items: center;
@@ -368,7 +357,7 @@ LANDING PAGE
   content: "";
   width: 4px;
   height: 6px;
-  background-color: var(--dark);
+  background-color: var(--text);
   border-radius: 2px;
   animation: scroll 1000ms infinite alternate-reverse;
 }
@@ -422,7 +411,7 @@ nav {
 .nav__link--anchor {
   text-decoration: none;
   font-size: 14px;
-  color: var(--dark);
+  color: var(--text);
   font-weight: bold;
 }
 
@@ -595,7 +584,7 @@ MODAL
   position: absolute;
   top: 16px;
   right: 20px;
-  color: black;
+  color: var(--text);
   font-size: 28px;
   z-index: 100;
 }
@@ -639,7 +628,7 @@ ABOUT
   padding: 10px 18px;
   border-radius: 999px;
   background-color: var(--sage-light);
-  color: var(--dark);
+  color: var(--text);
   font-weight: 700;
   transition: transform 300ms ease, background-color 300ms ease;
 }
@@ -887,11 +876,6 @@ PROJECTS
   transform: translateY(-3px);
 }
 
-.dark-theme .project__title,
-.dark-theme .project__para {
-  color: white;
-}
-
 @media (max-width: 768px) {
   .project,
   .project--reverse {
@@ -1006,8 +990,8 @@ TESTIMONIALS
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
     visibility 900ms;
   padding: 48px 40px 32px;
-  background-color: white;
-  border: 3px solid var(--dark);
+  background-color: var(--card);
+  border: 3px solid var(--text);
   border-radius: 20px;
   box-shadow: 8px 8px 0 var(--sage-light);
 }
@@ -1078,7 +1062,7 @@ TESTIMONIALS
 
 .testimonial__quote {
   margin-bottom: 24px;
-  color: var(--dark);
+  color: var(--text);
   font-size: 20px;
   line-height: 1.7;
 }
@@ -1087,7 +1071,7 @@ TESTIMONIALS
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--dark);
+  color: var(--text);
 }
 
 .testimonial__avatar {
@@ -1121,10 +1105,6 @@ TESTIMONIALS
 
 @media (prefers-reduced-motion: reduce) {
   .testimonial__card { transition: none; }
-}
-
-.dark-theme .testimonial__title {
-  color: white;
 }
 
 @media (max-width: 768px) {
@@ -1429,7 +1409,7 @@ CONTACT (big bold ending)
 .contact__title {
   font-size: clamp(36px, 6vw, 64px);
   line-height: 1.1;
-  color: var(--dark);
+  color: var(--text);
   margin-bottom: 24px;
 }
 
@@ -1438,7 +1418,7 @@ CONTACT (big bold ending)
   margin: 0 auto 36px;
   font-size: 18px;
   line-height: 1.7;
-  color: var(--dark);
+  color: var(--text);
 }
 
 .contact__buttons {
@@ -1456,7 +1436,7 @@ CONTACT (big bold ending)
   padding: 14px 28px;
   border: 2px solid var(--sage);
   border-radius: 999px;
-  background-color: white;
+  background-color: var(--card);
   color: var(--sage);
   font-size: 17px;
   font-weight: 700;
@@ -1494,7 +1474,7 @@ CONTACT (big bold ending)
   flex-wrap: wrap;
   gap: 12px 28px;
   font-size: 15px;
-  color: var(--dark);
+  color: var(--text);
 }
 
 .contact__facts a {
@@ -1510,5 +1490,163 @@ CONTACT (big bold ending)
 
   .contact__facts {
     flex-direction: column;
+  }
+}
+
+
+
+/*
+
+PAINT SPLOTCHES (soft wobbly color behind the page)
+
+*/
+
+.splotches {
+  position: fixed;                  /* stays put while you scroll */
+  inset: 0;                         /* top, right, bottom, left all 0 */
+  z-index: -1;                      /* behind everything */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.splotch {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  opacity: 0.8;                     /* 👈 the brightness knob: lower = softer, higher = bolder */
+  /* lopsided corners = an organic paint blob instead of a circle */
+  border-radius: 62% 38% 46% 54% / 55% 62% 38% 45%;
+  animation: wobble 28s ease-in-out infinite alternate;
+}
+
+/* each blob fades out softly at its edges (no hard lines) */
+.splotch--pink   { background: radial-gradient(closest-side, var(--pink-light), transparent); top: -15vmax; left: -15vmax; }
+.splotch--sage   { background: radial-gradient(closest-side, var(--sage-light), transparent); bottom: -20vmax; right: -15vmax; animation-duration: 34s; }
+.splotch--lilac  { background: radial-gradient(closest-side, var(--lilac), transparent); top: 30%; right: -20vmax; animation-duration: 40s; animation-delay: -10s; }
+.splotch--butter { background: radial-gradient(closest-side, var(--butter), transparent); bottom: -10vmax; left: 10%; animation-duration: 31s; animation-delay: -18s; }
+
+/* slow drift + spin + squish = wobbly paint */
+@keyframes wobble {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate(6vw, 4vh) rotate(90deg) scale(1.12, 0.92); }
+  100% { transform: translate(-4vw, 8vh) rotate(180deg) scale(0.95, 1.08); }
+}
+
+:root {
+  --lilac: #e4dcf3;
+  --butter: #f8edc8;
+}
+
+.dark-theme {
+  --lilac: #3a3450;
+  --butter: #4a4430;
+}
+
+.dark-theme .splotch {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splotch { animation: none; }
+}
+
+
+/*
+
+PAINT SPARKLE TRAIL (made in index.js)
+
+*/
+
+.paint-dot {
+  position: fixed;
+  z-index: 9999;
+  border-radius: 50%;
+  pointer-events: none;             /* never blocks a click */
+  transform: translate(-50%, -50%);
+  animation: paint-drip 900ms ease-out forwards;
+}
+
+/* each dot drifts down a little, shrinks and fades like a paint fleck */
+@keyframes paint-drip {
+  from { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+  to   { opacity: 0;   transform: translate(calc(-50% + var(--drift)), 20px) scale(0.2); }
+}
+
+
+/*
+
+FUN FACTS (sticky notes in the About section)
+
+*/
+
+.fun__title {
+  margin-top: 64px;
+}
+
+.fun__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.fun__fact {
+  position: relative;
+  width: 220px;
+  padding: 30px 20px 22px;
+  border-radius: 4px 4px 18px 4px;  /* one curled corner, like a real sticky note */
+  box-shadow: 4px 6px 14px var(--shadow);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  transform: rotate(-2deg);
+  transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 400ms ease;
+}
+
+/* every other note tilts the other way */
+.fun__fact:nth-child(even) {
+  transform: rotate(2.5deg);
+}
+
+/* a little piece of tape on top */
+.fun__fact::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+/* hover: the note straightens up and lifts off the page */
+.fun__fact:hover {
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 8px 14px 24px var(--shadow);
+}
+
+.fun__fact p {
+  background-color: transparent;
+}
+
+.fun__emoji {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.fun__fact--pink   { background-color: var(--pink-light); }
+.fun__fact--sage   { background-color: var(--sage-light); }
+.fun__fact--lilac  { background-color: var(--lilac); }
+.fun__fact--butter { background-color: var(--butter); }
+
+@media (max-width: 480px) {
+  .fun__fact {
+    width: 100%;
+    max-width: 320px;
   }
 }

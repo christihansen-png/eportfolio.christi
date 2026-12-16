@@ -3,15 +3,14 @@
 // template_h4ftgzz
 
 let isModalOpen = false;
-let contrastToggle = false;
+// Dark mode: remember the visitor's choice (localStorage), like Cozy Critters does 🌙
+let contrastToggle = localStorage.getItem("theme") === "dark";
+document.body.classList.toggle("dark-theme", contrastToggle);
 
 function toggleContrast() {
   contrastToggle = !contrastToggle;
-  if (contrastToggle) {
-    document.body.classList += " dark-theme";
-  } else {
-    document.body.classList.remove("dark-theme");
-  }
+  document.body.classList.toggle("dark-theme", contrastToggle);
+  localStorage.setItem("theme", contrastToggle ? "dark" : "light");
 }
 
 function contact(event) {
@@ -234,4 +233,31 @@ if (slider) {
 
   showCard(0);
   restart();
+}
+
+// ✨ Paint sparkle trail: tiny paint dots follow the mouse
+// (only on computers with a mouse, and never for "reduce motion" visitors)
+const hasMouse = window.matchMedia("(pointer: fine)").matches;
+const paintColors = ["var(--pink)", "var(--sage-light)", "var(--lilac)", "var(--butter)", "var(--pink-dark)"];
+let lastDot = 0;
+
+if (hasMouse && !calm) {
+  document.addEventListener("mousemove", (event) => {
+    const now = Date.now();
+    if (now - lastDot < 35) return; // one dot every 35ms so it stays light
+    lastDot = now;
+
+    const dot = document.createElement("span");
+    dot.className = "paint-dot";
+    const size = 4 + Math.random() * 7; // 4px to 11px
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    dot.style.left = `${event.clientX}px`;
+    dot.style.top = `${event.clientY}px`;
+    dot.style.background = paintColors[Math.floor(Math.random() * paintColors.length)];
+    dot.style.setProperty("--drift", `${(Math.random() - 0.5) * 30}px`);
+
+    document.body.appendChild(dot);
+    dot.addEventListener("animationend", () => dot.remove()); // clean up
+  });
 }
