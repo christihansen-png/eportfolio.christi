@@ -1316,3 +1316,156 @@ large smart phones
 @media (prefers-reduced-motion: reduce) {
   .hs-sway, .hs-swing, .hs-wing, .hs-cloud { animation: none; }
 }
+
+
+/*
+
+CONTACT (big bold ending)
+
+*/
+
+.contact__card {
+  position: relative;
+  overflow: hidden;                 /* keeps the paint blobs inside the card */
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 80px) clamp(24px, 6vw, 72px);
+  border-radius: 32px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--sage-light), var(--pink-light));
+  box-shadow: 0 20px 50px var(--shadow);
+}
+
+/* the * rule paints everything cream, so let the gradient show through */
+.contact__card * {
+  background-color: transparent;
+}
+
+/* two soft "paint blobs" in the corners */
+.contact__card::before,
+.contact__card::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.55;
+  pointer-events: none;            /* clicks go right through them */
+}
+
+.contact__card::before {
+  width: 260px;
+  height: 260px;
+  top: -90px;
+  left: -90px;
+  background: var(--pink);
+}
+
+.contact__card::after {
+  width: 320px;
+  height: 320px;
+  bottom: -140px;
+  right: -110px;
+  background: var(--sage);
+  opacity: 0.35;
+}
+
+.contact__kicker,
+.contact__title,
+.contact__para,
+.contact__buttons,
+.contact__facts {
+  position: relative;               /* sits on top of the blobs */
+  z-index: 1;
+}
+
+.contact__kicker {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.contact__title {
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.1;
+  color: var(--dark);
+  margin-bottom: 24px;
+}
+
+.contact__para {
+  max-width: 620px;
+  margin: 0 auto 36px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--dark);
+}
+
+.contact__buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.contact__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 2px solid var(--sage);
+  border-radius: 999px;
+  background-color: white;
+  color: var(--sage);
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.contact__btn i {
+  background-color: transparent;
+}
+
+.contact__btn--main {
+  background-color: var(--pink);
+  border-color: var(--pink);
+  color: white;
+  font-size: 19px;
+  padding: 16px 36px;
+}
+
+.contact__btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.contact__btn:active {
+  transform: scale(0.95);
+}
+
+.contact__facts {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 15px;
+  color: var(--dark);
+}
+
+.contact__facts a {
+  color: var(--sage);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .contact__btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact__facts {
+    flex-direction: column;
+  }
+}
