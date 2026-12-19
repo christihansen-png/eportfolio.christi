@@ -30,6 +30,7 @@ function contact(event) {
       success.classList += " modal__overlay--visible";
     })
     .catch(() => {
+      loading.classList.remove("modal__overlay--visible"); // hide the spinner so the form is usable again
       alert(
         "The email service is temporarily unavailable. Please contact me directly on code26beautifulyou@gmail.com",
       );
@@ -262,3 +263,50 @@ if (hasMouse && !calm) {
     dot.addEventListener("animationend", () => dot.remove()); // clean up
   });
 }
+
+
+// ---------- POLISH ----------
+
+// Links with href="#" (Contact, dark mode) were jumping to the top of the page
+document.querySelectorAll('a[href="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => event.preventDefault());
+});
+
+// Press Escape to close the contact pop-up
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && isModalOpen) toggleModal();
+});
+
+// Only play project videos while they're on screen (saves battery and data)
+const projectVideos = document.querySelectorAll(".project video");
+
+const videoObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !calm) entry.target.play().catch(() => {});
+      else entry.target.pause();
+    });
+  },
+  { threshold: 0.25 },
+);
+
+projectVideos.forEach((video) => videoObserver.observe(video));
+
+// Skeleton shimmer: once a mockup's picture has loaded, add .is-loaded so the shimmer stops
+function markLoaded(el) {
+  el.classList.add("is-loaded");
+}
+
+document.querySelectorAll(".laptop__screen video, .phone video").forEach((video) => {
+  // the poster is the first thing people see, so stop the shimmer when it's ready
+  const poster = new Image();
+  poster.onload = () => markLoaded(video);
+  poster.src = video.getAttribute("poster");
+  video.addEventListener("loadeddata", () => markLoaded(video), { once: true });
+  setTimeout(() => markLoaded(video), 10000); // safety net: never shimmer forever
+});
+
+document.querySelectorAll(".laptop__screen img, .phone img").forEach((img) => {
+  if (img.complete && img.naturalWidth) markLoaded(img);
+  else img.addEventListener("load", () => markLoaded(img), { once: true });
+});

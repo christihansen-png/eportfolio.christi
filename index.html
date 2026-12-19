@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christi Hansen Moore | Frontend Developer</title>
   <meta name="description" content="Christi Hansen Moore, frontend developer building websites with HTML, CSS, JavaScript and React.">
-  <link rel="icon" href="butterfly copy.png">
+  <link rel="icon" type="image/png" href="./assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <!-- Link preview card (LinkedIn, Facebook, texts, Slack...) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christihansen-png.github.io/eportfolio.christi/">
@@ -21,9 +22,9 @@
   <meta name="twitter:title" content="Christi Hansen Moore | Front-End Developer">
   <meta name="twitter:description" content="I paint with code now 🦋">
   <meta name="twitter:image" content="https://christihansen-png.github.io/eportfolio.christi/assets/og-image.jpg">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script class="fa-adjust" src="https://kit.fontawesome.com/f5922447fa.js" crossorigin="anonymous"></script>
-  <script src="index.js?v=3" defer></script>
+  <script src="index.js?v=5" defer></script>
  <script type="text/javascript"
         src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
 </script>
@@ -46,7 +47,7 @@
   <section id="landing-page">
     <nav>
       <figure>
-          <img id="personal-logo" src="butterfly copy.png" alt="Christi Hansen Moore logo">
+          <img id="personal-logo" src="./assets/logo.webp" alt="Christi Hansen Moore logo">
         </figure>
         <ul class="nav__link--list">
         <li class="nav__link click" onclick="toggleModal()">
@@ -93,15 +94,15 @@
           <form id="contact__form" onsubmit="contact(event)">
             <div class="form__item">
               <label class="form__item--label" for="name">Name</label>
-              <input class="input" name="user_name" type="text" required></input>
+              <input class="input" id="name" name="user_name" type="text" autocomplete="name" required>
             </div>
              <div class="form__item">
-              <label class="form__item--label">Email</label>
-              <input class="input" name="user_email" type="text" required></input>
+              <label class="form__item--label" for="email">Email</label>
+              <input class="input" id="email" name="user_email" type="email" autocomplete="email" required>
             </div>
              <div class="form__item">
               <label class="form__item--label" for="message">Message</label>
-              <textarea class="input" name="message" type="text" required></textarea>
+              <textarea class="input" id="message" name="message" required></textarea>
             </div>
             <button id="contact__submit" class="form__submit">
               Send it my way!
@@ -110,9 +111,9 @@
           <div class="modal__overlay modal__overlay--loading">
             <i class="fas fa-spinner"></i>
           </div>
-          <h1 class="modal__overlay modal__overlay--success">
+          <p class="modal__overlay modal__overlay--success" role="status">
             <b class="bold__color">Thanks for saying Hi!</b> I will get back to you shortly.
-          </h1>
+          </p>
         </div>
       </div>
   </section>
@@ -189,9 +190,9 @@
   <section id="projects">
     <div class="container">
       <div class="row">
-        <h1 class="section__title">
+        <h2 class="section__title">
           Here are some of my <span class="bold__color">projects</span>
-        </h1>
+        </h2>
         <div class="filters" role="group" aria-label="Filter projects">
   <button class="filter__btn filter__btn--active" data-filter="all" aria-pressed="true">All</button>
   <button class="filter__btn" data-filter="original" aria-pressed="false">Originals</button>
@@ -501,7 +502,7 @@
     <div class="container">
       <div class="row footer__row">
         <figure>
-         <img class="footer__logo--img" src="butterfly copy.png" alt="Christi Hansen Moore logo">
+         <img class="footer__logo--img" src="./assets/logo.webp" alt="Christi Hansen Moore logo">
         </figure>
       <div class="footer__social--list">
         <a href="https://github.com/christihansen-png" target="_blank" class="

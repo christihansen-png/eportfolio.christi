@@ -1772,3 +1772,63 @@ THE FRIDGE: my paintings next to the fun facts (big screens only)
   box-shadow: 8px 14px 24px var(--shadow);
   z-index: 2;
 }
+
+
+
+/*
+
+POLISH
+
+*/
+
+/* a clear pink ring for people who use the keyboard (Tab key) instead of a mouse */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+
+/*
+
+SKELETON SHIMMER (inside the laptop + phone screens)
+Shows only for the split second before a poster or video loads, mostly on slow phones.
+It's the BACKGROUND of the video/img, so the real picture covers it the moment it paints.
+
+*/
+
+.laptop__screen video:not(.is-loaded),
+.laptop__screen img:not(.is-loaded),
+.phone video:not(.is-loaded),
+.phone img:not(.is-loaded) {
+  background-color: var(--mist);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--pink-light) 60%, transparent) 45%,  /* softened colors */
+    color-mix(in srgb, var(--sage-light) 45%, transparent) 55%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* the soft color sweep slides from right to left, over and over */
+@keyframes skeleton-shimmer {
+  from { background-position: 120% 0; }
+  to   { background-position: -120% 0; }
+}
+
+/* "reduce motion" visitors get a calm, still placeholder (no sweeping) */
+@media (prefers-reduced-motion: reduce) {
+  .laptop__screen video:not(.is-loaded),
+  .laptop__screen img:not(.is-loaded),
+  .phone video:not(.is-loaded),
+  .phone img:not(.is-loaded) {
+    animation: none;
+  }
+}
