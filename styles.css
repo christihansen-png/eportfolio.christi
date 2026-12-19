@@ -193,7 +193,8 @@ nav,
 .header {
   opacity: 1;
   visibility: visible;
-  transition: all 600ms 800ms;
+  /* only fade in/out here, so dark mode colors switch right away (no 0.8s lag) */
+  transition: opacity 600ms 800ms, visibility 600ms 800ms;
 }
 
 /*
@@ -1831,4 +1832,129 @@ It's the BACKGROUND of the video/img, so the real picture covers it the moment i
   .phone img:not(.is-loaded) {
     animation: none;
   }
+}
+
+
+/*
+
+HERO ON BIG SCREENS: text on the left, an easel on the right
+
+*/
+
+/* small gap so the handwriting doesn't bump into the word before it */
+.header__para .handwritten {
+  margin-left: 0.2em;
+}
+
+.easel {
+  display: none;                    /* only shows on big screens */
+}
+
+@media (min-width: 1100px) {
+  .header {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .easel {
+    display: block;
+    position: relative;
+    padding-bottom: 120px;          /* room for the legs */
+    rotate: 2deg;
+  }
+}
+
+/* the wooden legs, behind the canvas */
+.easel::before,
+.easel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 108%;
+  background: linear-gradient(90deg, #9c6b42, #c08a5a, #9c6b42);
+  border-radius: 8px;
+  z-index: -1;
+}
+
+.easel::before {
+  left: 18%;
+  transform: rotate(9deg);
+}
+
+.easel::after {
+  right: 18%;
+  transform: rotate(-9deg);
+}
+
+.easel__canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 380px;                /* a taller canvas, more like a real painting */
+  padding: 44px 34px;
+  border-radius: 6px;
+  /* stays canvas-white in dark mode too, with soft paint dabs in the corners */
+  background:
+    radial-gradient(circle at 92% 10%, rgba(233, 117, 136, 0.28) 0 60px, transparent 61px),
+    radial-gradient(circle at 6% 92%, rgba(162, 219, 162, 0.45) 0 70px, transparent 71px),
+    #fffdf8;
+  box-shadow:
+    0 0 0 6px #f1e9dc,              /* the canvas edge */
+    0 24px 50px var(--shadow);
+}
+
+.easel__ledge {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 108px;
+  height: 16px;
+  background: linear-gradient(#c08a5a, #8f603a);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px var(--shadow);
+}
+
+.easel__code {
+  margin: 0;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 2;
+  color: #3b3b3b;
+  white-space: pre;
+  background-color: transparent;
+}
+
+.easel__code span {
+  background-color: transparent;
+}
+
+.easel__code .tag  { color: var(--sage); font-weight: 700; }
+.easel__code .attr { color: var(--pink-dark); }
+.easel__code .str  { color: #c27a2c; }
+
+/* each line gets "painted" in, left to right, one after another */
+.easel__code .ln {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  animation: paint-line 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.easel__code .ln:nth-child(1) { animation-delay: 3.0s; }
+.easel__code .ln:nth-child(2) { animation-delay: 3.6s; }
+.easel__code .ln:nth-child(3) { animation-delay: 4.2s; }
+.easel__code .ln:nth-child(4) { animation-delay: 4.6s; }
+.easel__code .ln:nth-child(5) { animation-delay: 5.0s; }
+.easel__code .ln:nth-child(6) { animation-delay: 5.6s; }
+.easel__code .ln:nth-child(7) { animation-delay: 6.2s; }
+
+@keyframes paint-line {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easel__code .ln { animation: none; clip-path: none; }
 }
